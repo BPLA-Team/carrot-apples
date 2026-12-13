@@ -44,10 +44,8 @@ flowchart LR
 
     classDef untrusted fill:#ffd6d6,stroke:#a61b1b,color:#2e1010,stroke-width:2px
     classDef trusted fill:#d5f5d9,stroke:#23763a,color:#10381a,stroke-width:2px
-    classDef external fill:#e8eaed,stroke:#59616b,color:#24292f,stroke-width:2px
-    class Speaker,Radiator,AC,Humidifier,Vacuum,Camera,Service,Stats untrusted
+    class Speaker,Radiator,AC,Humidifier,Vacuum,Camera,Service,Stats,Web untrusted
     class Motion,Climate trusted
-    class Web external
 
     linkStyle 0,1,2,3,4,5,7,8,9,12,14 stroke:#a61b1b,stroke-width:2px
     %% Проверенные результаты D-03/D-04 и аппаратные линии F-17.
@@ -57,6 +55,8 @@ flowchart LR
 ## 2. Локальный хаб крупным планом
 
 Здесь раскрыты роли хаба и каналы между ними. Узлы за его границей обозначают только ближайших участников обмена. Двунаправленная стрелка объединяет запросы, ответы или связанные встречные сообщения; точное направление каждого потока видно на полной схеме.
+
+На обеих подробных схемах роли P и M показаны красным. Их проверки по-прежнему описаны в [таблице доменов](DOMAIN_ASSIGNMENT.md).
 
 ```mermaid
 flowchart LR
@@ -113,9 +113,9 @@ flowchart LR
     classDef untrusted fill:#ffd6d6,stroke:#a61b1b,color:#2e1010,stroke-width:2px
     classDef trusted fill:#d5f5d9,stroke:#23763a,color:#10381a,stroke-width:2px
     classDef elevating fill:#ffe0b3,stroke:#a54f00,color:#492200,stroke-width:2px
-    class N,R,Speaker,Camera,Vacuum,Radiator,AC,Humidifier,Motion1,Motion2,Motion3,Climate1,Climate2,Climate3,Service untrusted
+    class N,R,Speaker,Camera,Vacuum,Radiator,AC,Humidifier,Motion1,Motion2,Motion3,Climate1,Climate2,Climate3,Service,P,M untrusted
     class T trusted
-    class P,M,Q,C elevating
+    class Q,C elevating
 
     linkStyle 0,2,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21 stroke:#a61b1b,stroke-width:2px
     %% F-03, F-05, внутренний F-13 и аппаратные линии F-17.
@@ -220,11 +220,9 @@ flowchart LR
     classDef untrusted fill:#ffd6d6,stroke:#a61b1b,color:#2e1010,stroke-width:2px
     classDef trusted fill:#d5f5d9,stroke:#23763a,color:#10381a,stroke-width:2px
     classDef elevating fill:#ffe0b3,stroke:#a54f00,color:#492200,stroke-width:2px
-    classDef external fill:#e8eaed,stroke:#59616b,color:#24292f,stroke-width:2px
-    class N,R,Speaker,Radiator,AC,Humidifier,Camera,Vacuum,Motion1,Motion2,Motion3,Climate1,Climate2,Climate3,Service,Stats untrusted
+    class N,R,Speaker,Radiator,AC,Humidifier,Camera,Vacuum,Motion1,Motion2,Motion3,Climate1,Climate2,Climate3,Service,Stats,Web,P,M untrusted
     class T trusted
-    class Q,M,C,P elevating
-    class Web external
+    class Q,C elevating
 
     linkStyle 0,1,2,3,4,5,6,7,10,11,12,13,14,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,44,45,46,47,48,49,50,51,52,53 stroke:#a61b1b,stroke-width:2px
     %% F-03, F-05, внутренний F-13 и аппаратные линии F-17.
