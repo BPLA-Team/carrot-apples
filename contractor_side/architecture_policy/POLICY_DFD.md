@@ -14,7 +14,8 @@ flowchart LR
     Hub["Локальный хаб «Морковные яблочки»"]
     Speaker["D-02: Колонка"]
     Climate["D-04: Температура и влажность · 2 из 3"]
-    Thermal["D-05, D-06: Батарея и кондиционер"]
+    Radiator["D-05: Батарея"]
+    AC["D-06: Кондиционер"]
     Humidifier["D-07: Увлажнитель"]
     Vacuum["D-09: Пылесос"]
 
@@ -30,9 +31,11 @@ flowchart LR
     Service -->|Обезличенная сводка| Stats
     Speaker <-->|Голосовые команды и ответы| Hub
     Climate -->|Температура и влажность| Hub
-    Hub <-->|Управление климатом и обратная связь| Thermal
+    Hub <-->|Управление нагревом и обратная связь| Radiator
+    Hub <-->|Управление охлаждением и обратная связь| AC
     Hub <-->|Управление влажностью и кнопки| Humidifier
-    Hub <-.->|F-17: Аварийный запрет и аппаратная обратная связь| Thermal
+    Hub <-.->|F-17: Запрет нагрева и аппаратная обратная связь| Radiator
+    Hub <-.->|F-17: Запрет охлаждения и аппаратная обратная связь| AC
     Hub <-->|Запуск и остановка уборки, ответы| Vacuum
     Motion -->|Отметки движения| Hub
     Hub <-->|Управление съёмкой, кадры и присутствие| Camera
@@ -40,7 +43,7 @@ flowchart LR
     classDef untrusted fill:#ffd6d6,stroke:#a61b1b,color:#2e1010,stroke-width:2px
     classDef trusted fill:#d5f5d9,stroke:#23763a,color:#10381a,stroke-width:2px
     classDef external fill:#e8eaed,stroke:#59616b,color:#24292f,stroke-width:2px
-    class Speaker,Thermal,Humidifier,Vacuum,Camera untrusted
+    class Speaker,Radiator,AC,Humidifier,Vacuum,Camera untrusted
     class Motion,Climate trusted
     class Web,Service,Stats external
 ```
@@ -65,7 +68,8 @@ flowchart LR
     end
     Camera["D-08: Камера"]
     Vacuum["D-09: Пылесос"]
-    Thermal["D-05, D-06: Батарея и кондиционер"]
+    Radiator["D-05: Батарея"]
+    AC["D-06: Кондиционер"]
     Humidifier["D-07: Увлажнитель"]
 
     subgraph Hub["Локальный хаб «Морковные яблочки»"]
@@ -94,15 +98,17 @@ flowchart LR
     Camera <-->|F-10: Управление выдачей кадров и видео| M
     Camera -->|F-14: Присутствие человека| M
     T <-->|F-07: Управление уборкой и ответ| Vacuum
-    C <-->|F-06, F-13: Команды, ответы и кнопки| Thermal
+    C <-->|F-06, F-13: Команды нагрева, ответы и кнопки| Radiator
+    C <-->|F-06, F-13: Команды охлаждения, ответы и кнопки| AC
     C <-->|F-06, F-13: Допуск увлажнения и обмен по кнопкам| Humidifier
-    C <-.->|F-17: Аварийный запрет и аппаратная обратная связь| Thermal
+    C <-.->|F-17: Запрет нагрева и аппаратная обратная связь| Radiator
+    C <-.->|F-17: Запрет охлаждения и аппаратная обратная связь| AC
 
     classDef untrusted fill:#ffd6d6,stroke:#a61b1b,color:#2e1010,stroke-width:2px
     classDef trusted fill:#d5f5d9,stroke:#23763a,color:#10381a,stroke-width:2px
     classDef elevating fill:#ffe0b3,stroke:#a54f00,color:#492200,stroke-width:2px
     classDef external fill:#e8eaed,stroke:#59616b,color:#24292f,stroke-width:2px
-    class N,R,Speaker,Camera,Vacuum,Thermal,Humidifier,Motion1,Motion2,Motion3,Climate1,Climate2,Climate3 untrusted
+    class N,R,Speaker,Camera,Vacuum,Radiator,AC,Humidifier,Motion1,Motion2,Motion3,Climate1,Climate2,Climate3 untrusted
     class T trusted
     class P,M,Q,C elevating
     class Service external
