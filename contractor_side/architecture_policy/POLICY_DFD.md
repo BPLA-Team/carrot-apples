@@ -4,7 +4,7 @@
 
 ## 1. Обзор системы
 
-Хаб показан одним узлом; связи сгруппированы по назначению. Цвета доменов самого хаба видны на следующих уровнях.
+Хаб показан одним узлом. Зелёные D-03 и D-04 — логические источники: хаб принимает результат по согласованным данным как минимум двух из трёх датчиков одного типа. Отдельные датчики раскрыты на следующих уровнях и показаны красным.
 
 ```mermaid
 flowchart LR
@@ -13,13 +13,13 @@ flowchart LR
     Stats["Сбор статистики"]
     Hub["Локальный хаб «Морковные яблочки»"]
     Speaker["D-02: Колонка"]
-    Climate["D-04: Датчик температуры и влажности"]
+    Climate["D-04: Температура и влажность · 2 из 3"]
     Thermal["D-05, D-06: Батарея и кондиционер"]
     Humidifier["D-07: Увлажнитель"]
     Vacuum["D-09: Пылесос"]
 
     subgraph Outdoors["Снаружи умного дома"]
-        Motion["D-03: Датчик движения"]
+        Motion["D-03: Движение · 2 из 3"]
         Camera["D-08: Камера"]
     end
 
@@ -53,8 +53,16 @@ flowchart LR
 flowchart LR
     Service["Внешний сервис"]
     Speaker["D-02: Колонка"]
-    Climate["D-04: Датчик температуры и влажности"]
-    Motion["D-03: Датчик движения"]
+    subgraph ClimateSensors["D-04: Температура и влажность"]
+        Climate1["Датчик 1"]
+        Climate2["Датчик 2"]
+        Climate3["Датчик 3"]
+    end
+    subgraph MotionSensors["D-03: Движение · снаружи"]
+        Motion1["Датчик 1"]
+        Motion2["Датчик 2"]
+        Motion3["Датчик 3"]
+    end
     Camera["D-08: Камера"]
     Vacuum["D-09: Пылесос"]
     Thermal["D-05, D-06: Батарея и кондиционер"]
@@ -63,9 +71,9 @@ flowchart LR
     subgraph Hub["Локальный хаб «Морковные яблочки»"]
         N["N: Шлюз"]
         P["P: Проверка обновлений"]
-        M["M: Наблюдение и оповещение"]
+        M["M: Наблюдение и оповещение<br/>Движение: 2 из 3"]
         Q["Q: Проверка запросов"]
-        T["T: Мониторинг"]
+        T["T: Мониторинг<br/>Микроклимат: 2 из 3"]
         R["R: Автоматика"]
         C["C: Ограничитель климата"]
 
@@ -81,8 +89,8 @@ flowchart LR
 
     Service <-->|F-01, F-09, F-11, F-12, F-16: Обмен с сервисом| N
     Speaker <-->|F-02: Голосовые запросы и ответы| Q
-    Climate -->|F-04: Показания| T
-    Motion -->|F-10: Событие движения| M
+    Climate1 & Climate2 & Climate3 -->|F-04: Показания| T
+    Motion1 & Motion2 & Motion3 -->|F-10: Событие движения| M
     Camera <-->|F-10: Управление выдачей кадров и видео| M
     Camera -->|F-14: Присутствие человека| M
     T <-->|F-07: Управление уборкой и ответ| Vacuum
@@ -94,8 +102,8 @@ flowchart LR
     classDef trusted fill:#d5f5d9,stroke:#23763a,color:#10381a,stroke-width:2px
     classDef elevating fill:#ffe0b3,stroke:#a54f00,color:#492200,stroke-width:2px
     classDef external fill:#e8eaed,stroke:#59616b,color:#24292f,stroke-width:2px
-    class N,R,Speaker,Camera,Vacuum,Thermal,Humidifier untrusted
-    class T,Motion,Climate trusted
+    class N,R,Speaker,Camera,Vacuum,Thermal,Humidifier,Motion1,Motion2,Motion3,Climate1,Climate2,Climate3 untrusted
+    class T trusted
     class P,M,Q,C elevating
     class Service external
 ```
@@ -110,14 +118,22 @@ flowchart LR
     Web["Веб-интерфейс жильца"]
     Stats["Сбор статистики"]
     Speaker["D-02: Колонка"]
-    Climate["D-04: ДТиВ"]
+    subgraph ClimateSensors["D-04: Температура и влажность"]
+        Climate1["Датчик 1"]
+        Climate2["Датчик 2"]
+        Climate3["Датчик 3"]
+    end
     Radiator["D-05: Батарея"]
     AC["D-06: Кондиционер"]
     Humidifier["D-07: Увлажнитель"]
     Vacuum["D-09: Пылесос"]
 
     subgraph Outdoors["Снаружи умного дома"]
-        Motion["D-03: Датчик движения"]
+        subgraph MotionSensors["D-03: Движение"]
+            Motion1["Датчик 1"]
+            Motion2["Датчик 2"]
+            Motion3["Датчик 3"]
+        end
         Camera["D-08: Камера"]
     end
 
@@ -125,9 +141,9 @@ flowchart LR
         direction TB
         N["N: Шлюз"]
         R["R: Автоматика"]
-        T["T: Мониторинг"]
+        T["T: Мониторинг<br/>Микроклимат: 2 из 3"]
         Q["Q: Проверка запросов"]
-        M["M: Наблюдение и оповещение"]
+        M["M: Наблюдение и оповещение<br/>Движение: 2 из 3"]
         C["C: Ограничитель климата"]
         P["P: Проверка обновлений"]
     end
@@ -142,7 +158,7 @@ flowchart LR
     Q -->|F-02 Результат запроса| Speaker
     Q -->|F-03 Проверенный профиль, уставка или команда уборки| T
     T -->|F-03 Ответ на текущий запрос| Q
-    Climate -->|F-04 Показания| T
+    Climate1 & Climate2 & Climate3 -->|F-04 Показания| T
     T -->|F-04 Показания и активный профиль| R
     R -->|F-04 Предложение режима| T
     T -->|F-05 Ограниченный во времени запрос режима| C
@@ -155,7 +171,7 @@ flowchart LR
     Vacuum -->|F-07 Ответ на команду| T
     N -->|F-09 Защищённый запрос сеанса или журнала| M
     M -->|F-09 Защищённые ответы, видео и журнал движения| N
-    Motion -->|F-10 Событие движения| M
+    Motion1 & Motion2 & Motion3 -->|F-10 Событие движения| M
     M -->|F-10 Начало или конец выдачи кадров| Camera
     Camera -->|F-10 Кадры живого видео| M
     P -->|F-11 Запрос обновления| N
@@ -191,8 +207,8 @@ flowchart LR
     classDef trusted fill:#d5f5d9,stroke:#23763a,color:#10381a,stroke-width:2px
     classDef elevating fill:#ffe0b3,stroke:#a54f00,color:#492200,stroke-width:2px
     classDef external fill:#e8eaed,stroke:#59616b,color:#24292f,stroke-width:2px
-    class N,R,Speaker,Radiator,AC,Humidifier,Camera,Vacuum untrusted
-    class T,Motion,Climate trusted
+    class N,R,Speaker,Radiator,AC,Humidifier,Camera,Vacuum,Motion1,Motion2,Motion3,Climate1,Climate2,Climate3 untrusted
+    class T trusted
     class Q,M,C,P elevating
     class Service,Web,Stats external
 ```
