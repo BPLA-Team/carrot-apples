@@ -4,9 +4,9 @@
 
 ```mermaid
 sequenceDiagram
-    participant V as D-09 Пылесос
+    participant W as D-09 Пылесос
     participant H as D-01 Хаб
-    V->>H: Ответ о состоянии уборки
+    W->>H: Ответ о состоянии уборки
     Note over H: Уборка не используется при расчёте режима
 ```
 

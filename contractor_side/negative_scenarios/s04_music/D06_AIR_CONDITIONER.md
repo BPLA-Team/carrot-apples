@@ -4,10 +4,10 @@
 
 ```mermaid
 sequenceDiagram
-    participant C as D-06 Кондиционер
+    participant A as D-06 Кондиционер
     participant H as D-01 Хаб
     participant K as D-02 Колонка
-    C->>H: Ответ о состоянии охлаждения
+    A->>H: Ответ о состоянии охлаждения
     Note over H,K: Кондиционер не используется голосовым контуром и плеером
 ```
 

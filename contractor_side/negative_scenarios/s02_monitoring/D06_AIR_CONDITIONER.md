@@ -4,9 +4,9 @@
 
 ```mermaid
 sequenceDiagram
-    participant C as D-06 Кондиционер
+    participant A as D-06 Кондиционер
     participant H as D-01 Хаб
-    C->>H: Ответ о состоянии охлаждения
+    A->>H: Ответ о состоянии охлаждения
     Note over H: Охлаждение не входит в наблюдение
 ```
 
